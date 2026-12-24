@@ -240,3 +240,12 @@ def test_ids_sort_naturally_and_gaps_never_round_to_100(repo):
     verification = [r for r in repo.rules() if r[1] == "require-verification"]
     assert [r[2] for r in verification] == ["REQ-2", "REQ-10"]
     assert "verified 298/300 (99%)" in repo.out
+
+
+def test_very_long_id_number_is_reported(repo):
+    # Python 3.11+ refuses int() on strings of more than 4300 digits.
+    long_id = "REQ-" + "1" * 5000
+    for id_ in (long_id, "REQ-2"):
+        repo.artifact(id_, status="approved", path=f"trace/{len(id_)}.md")
+    subjects = [r[2] for r in repo.rules() if r[1] == "require-verification"]
+    assert subjects == ["REQ-2", long_id]

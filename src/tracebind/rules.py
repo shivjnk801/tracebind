@@ -160,8 +160,15 @@ def _problems(
 
 
 def _natural(text: str) -> list:
-    """Sort key that puts REQ-2 before REQ-10."""
-    return [
-        (0, int(part), "") if part.isdigit() else (1, 0, part)
-        for part in re.split(r"([0-9]+)", text)
-    ]
+    """Sort key that puts REQ-2 before REQ-10.
+
+    Numbers compare by length, then digits: int() raises on very long ones.
+    """
+    key = []
+    for i, part in enumerate(re.split(r"([0-9]+)", text)):
+        if i % 2:  # odd parts are the captured numbers
+            digits = part.lstrip("0")
+            key.append((0, len(digits), digits))
+        else:
+            key.append((1, 0, part))
+    return key
