@@ -1,0 +1,8 @@
+$ tracebind check examples/library-lending
+ERROR  require-verification    REQ-002  approved requirement has no test that verifies it
+ERROR  require-verification    REQ-003  approved requirement has no test that verifies it
+ERROR  ai-review-gate          REQ-003  ai-generated artifact is approved without reviewed_by / reviewed_at
+WARN   require-implementation  REQ-003  approved requirement is not satisfied or implemented
+
+Coverage: 3 requirements (3 approved) | verified 1/3 (33%) | implemented 2/3 (67%) | AI artifacts reviewed 2/3 (67%)
+3 errors, 1 warning

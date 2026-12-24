@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/tracebind/0.1/config.schema.json",
+  "title": "Tracebind configuration (tracebind.yaml)",
+  "description": "Repository configuration for Tracebind (spec v0.1, section 6).",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "artifacts": {
+      "description": "Glob patterns for artifact Markdown files, relative to the repository root.",
+      "$ref": "#/$defs/globs",
+      "default": ["trace/**/*.md"]
+    },
+    "code": {
+      "description": "Glob patterns for files scanned for @trace tags.",
+      "$ref": "#/$defs/globs",
+      "default": ["src/**", "tests/**"]
+    },
+    "exclude": {
+      "description": "Glob patterns to skip.",
+      "$ref": "#/$defs/globs",
+      "default": []
+    },
+    "prefixes": {
+      "description": "Expected id prefix for each artifact kind.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "goal": { "$ref": "#/$defs/prefix", "default": "GOAL" },
+        "requirement": { "$ref": "#/$defs/prefix", "default": "REQ" },
+        "decision": { "$ref": "#/$defs/prefix", "default": "ADR" },
+        "design": { "$ref": "#/$defs/prefix", "default": "DES" },
+        "risk": { "$ref": "#/$defs/prefix", "default": "RISK" }
+      }
+    },
+    "rules": {
+      "description": "Severity overrides by rule id. Omitted rules keep their default severity.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": { "$ref": "#/$defs/severity" },
+        "unique-id": { "$ref": "#/$defs/severity" },
+        "id-prefix": { "$ref": "#/$defs/severity" },
+        "dangling-link": { "$ref": "#/$defs/severity" },
+        "require-verification": { "$ref": "#/$defs/severity" },
+        "require-implementation": { "$ref": "#/$defs/severity" },
+        "ai-review-gate": { "$ref": "#/$defs/severity" },
+        "stale-link": { "$ref": "#/$defs/severity" },
+        "supersede-consistency": { "$ref": "#/$defs/severity" }
+      }
+    }
+  },
+  "$defs": {
+    "globs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "prefix": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*$"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["error", "warn", "off"]
+    }
+  }
+}

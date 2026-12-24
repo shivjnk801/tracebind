@@ -1,0 +1,9 @@
+# Tracebind configuration for the synthetic library-lending example.
+version: "0.1"
+artifacts:
+  - "trace/**/*.md"
+code:
+  - "src/**"
+  - "tests/**"
+rules:
+  id-prefix: error   # stricter than the default (warn)
