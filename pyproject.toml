@@ -29,7 +29,7 @@ tracebind = "tracebind.cli:main"
 path = "src/tracebind/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/schema", "/tests", "/examples", "/docs", "/README.md", "/LICENSE"]
+include = ["/src", "/schema", "/tests", "/examples", "/docs", "/README.md", "/CHANGELOG.md", "/LICENSE"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tracebind"]

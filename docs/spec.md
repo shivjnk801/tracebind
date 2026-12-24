@@ -142,4 +142,4 @@ A validator MUST exit with a non-zero status when any `error` is reported, so CI
 
 ## 10. Versioning
 
-The format uses semantic versioning. Until 1.0, minor versions MAY introduce breaking changes, and each will be listed in the changelog.
+The format uses semantic versioning. Until 1.0, minor versions MAY introduce breaking changes, and each will be listed in the [changelog](../CHANGELOG.md).
