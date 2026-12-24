@@ -12,7 +12,7 @@ All names and data are synthetic.
 | ADR-001 | decision | ai-generated, reviewed | approved | n/a | n/a |
 
 The gaps are intentional. [`expected-report.txt`](expected-report.txt) shows what
-the validator is expected to report once it is implemented.
+`tracebind check` reports.
 
 Run the example tests with:
 
