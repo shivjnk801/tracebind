@@ -3,7 +3,7 @@
 **Traceability-as-code for AI-assisted software delivery.**
 Link every requirement, decision, code change and test (whether a person or an AI tool wrote it) into one trace that a pull request can check.
 
-> **Status: pre-alpha, specification draft (v0.1).** The trace format and JSON Schemas are published for feedback. The validator CLI and GitHub Action are not implemented yet; see the [roadmap](docs/roadmap.md).
+> **Status: pre-alpha, specification draft (v0.1).** The trace format and JSON Schemas are published for feedback. The validator CLI runs from source but is not on PyPI yet, and the GitHub Action is not implemented; see the [roadmap](docs/roadmap.md).
 
 ---
 
@@ -23,7 +23,7 @@ Requirements-traceability tools already exist, and newer tools add traceability 
 |---|---|---|
 | [Trace format spec](docs/spec.md) | Plain Markdown files with YAML front matter for requirements, decisions, designs and risks, plus one-line `@trace` tags in code and tests | Draft v0.1 |
 | [JSON Schemas](schema/) | Machine-readable definitions of artifact front matter and the `tracebind.yaml` config | Draft v0.1 |
-| Validator CLI | `tracebind check` reports broken links, missing coverage and unreviewed AI artifacts | Planned (0.2) |
+| Validator CLI | `tracebind check` reports broken links, missing coverage and unreviewed AI artifacts | In development (0.2) |
 | GitHub Action | Runs the check on every pull request and posts a coverage summary | Planned (0.3) |
 | Agent Skill | Teaches an AI coding assistant to read and write valid trace artifacts | Planned (0.4) |
 
@@ -62,7 +62,7 @@ def test_sixth_loan_is_refused():
     ...
 ```
 
-The planned validator then reports what is missing:
+The validator then reports what is missing:
 
 ```text
 $ tracebind check examples/library-lending
@@ -76,6 +76,20 @@ Coverage: 3 requirements (3 approved) | verified 1/3 (33%) | implemented 2/3 (67
 ```
 
 The full sample project is in [`examples/library-lending`](examples/library-lending), with the report it is expected to produce.
+
+## Try it from source
+
+Requires Python 3.9 or later. From a clone of this repository:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .
+tracebind check examples/library-lending
+```
+
+`tracebind check [PATH]` treats `PATH` (default: the current directory) as the repository root. It exits with `0` when there are no errors (warnings are allowed), `1` when an error is reported, and `2` when it cannot run, for example because `tracebind.yaml` is invalid.
+
+It does not follow symbolic links, skips binary files, and rejects YAML aliases and duplicate keys in front matter.
 
 ## Design principles
 

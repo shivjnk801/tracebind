@@ -1,6 +1,6 @@
 # Contributing to Tracebind
 
-Thank you for your interest. The project is at the specification stage, so the most
+Thank you for your interest. The specification is still a draft, so the most
 valuable contributions are:
 
 1. **Use cases.** Open an issue describing how your team links requirements, decisions,
@@ -8,6 +8,14 @@ valuable contributions are:
 2. **Spec feedback.** Point out ambiguities, missing link types or rules that would not
    work in your repository.
 3. **Examples.** Synthetic sample projects in other languages or domains.
+
+## Running the tests
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e '.[dev]'
+pytest
+```
 
 ## Ground rules
 
