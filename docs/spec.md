@@ -22,6 +22,8 @@ The front matter MUST validate against [`schema/artifact.schema.json`](../schema
 
 A validator MUST read front matter scalars as strings before schema validation, so that an unquoted value such as `2026-12-01` is not turned into a date object by the YAML loader. Authors SHOULD still quote dates for portability with other tools.
 
+Front matter MUST NOT contain YAML aliases (`*name`) or duplicate keys in a mapping. A validator MUST report either as a `schema` error.
+
 ### 2.2 Fields
 
 | Field | Required | Description |
@@ -95,7 +97,7 @@ Provenance is self-reported. Tracebind checks that the record is complete and co
 
 ## 6. Configuration
 
-A repository MAY contain `tracebind.yaml` at its root. It MUST validate against [`schema/config.schema.json`](../schema/config.schema.json). Without it, defaults apply:
+A repository MAY contain `tracebind.yaml` at its root. It MUST validate against [`schema/config.schema.json`](../schema/config.schema.json). The YAML restrictions in section 2.1 also apply to this file. If the file is invalid, a validator MUST stop with a non-zero status instead of falling back to the defaults. Without the file, defaults apply:
 
 ```yaml
 version: "0.1"
@@ -117,7 +119,7 @@ Each rule has a default severity that the config can override with `error`, `war
 | `require-verification` | error | Every `approved` requirement has at least one `verifies` trace tag. |
 | `require-implementation` | warn | Every `approved` requirement is `satisfied` by a decision/design or has an `implements` trace tag. |
 | `ai-review-gate` | error | An artifact whose `origin` is `ai-assisted` or `ai-generated` cannot be `approved` without `reviewed_by` and `reviewed_at`. |
-| `stale-link` | warn | A link points to a `deprecated` or `superseded` artifact. |
+| `stale-link` | warn | A link or trace tag points to a `deprecated` or `superseded` artifact. `supersedes` links are exempt, because their target is meant to be `superseded`. |
 | `supersede-consistency` | warn | An artifact with status `superseded` is the target of some `supersedes` link. |
 
 ## 8. Coverage report
@@ -133,8 +135,9 @@ A validator MUST exit with a non-zero status when any `error` is reported, so CI
 
 ## 9. Security considerations
 
-- Artifacts and code are untrusted input. A validator MUST only read files: it MUST NOT execute code, follow symbolic links outside the repository, or send data over the network.
-- YAML MUST be parsed with a safe loader (no arbitrary object construction).
+- Artifacts and code are untrusted input. A validator MUST only read files: it MUST NOT execute code, follow symbolic links, or send data over the network.
+- Symbolic links are not followed even when they point inside the repository. Linked artifact and code files are skipped, and a `tracebind.yaml` that is a symbolic link MUST be rejected.
+- YAML MUST be parsed with a safe loader (no arbitrary object construction). Aliases are rejected because nested aliases can expand exponentially, and duplicate keys because one value would silently replace another.
 - Provenance fields MUST NOT contain prompts, secrets or personal data beyond a reviewer handle.
 
 ## 10. Versioning
