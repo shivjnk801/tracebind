@@ -15,7 +15,7 @@ AI coding assistants now draft requirements, architecture decision records (ADRs
 2. **Provenance.** Was this artifact written by a person, drafted with AI help, or generated outright?
 3. **Review.** Did a person actually review the AI-generated artifact before it was marked approved?
 
-Requirements-traceability tools already exist (see [Related work](#related-work)), but they were designed before AI-generated artifacts were common. None of them treat **AI provenance and human review as first-class, checkable data**.
+Requirements-traceability tools already exist, and newer tools add traceability or approval gates for AI-assisted work (see [Related work](#related-work)). Tracebind focuses on one part of the problem: recording **where each artifact came from and who reviewed it** as plain, checkable data next to its trace links.
 
 ## What Tracebind is
 
@@ -96,8 +96,10 @@ Tracebind builds on ideas from established traceability tools and aims to work a
 - [OpenFastTrace](https://github.com/itsallcode/openfasttrace): requirement tracing with tags in code.
 - [Doorstop](https://github.com/doorstop-dev/doorstop): requirements stored as files in version control.
 - [StrictDoc](https://github.com/strictdoc-project/strictdoc) and [sphinx-needs](https://github.com/useblocks/sphinx-needs): documentation-based requirements and traceability.
+- [TraceLayer](https://pypi.org/project/tracelayer/): trace markers, a trace graph and policy checks designed for AI coding agents.
+- [govkit](https://github.com/Accelerated-Innovation/governed-ai-delivery): spec-driven governance for AI coding agents, including an approval gate for decision records.
 
-The new contribution is the **provenance model and AI review gate**, together with a pull-request-native check that is small enough to adopt in an afternoon.
+Tracebind's focus is a small, tool-agnostic format that combines an **origin label** (human, AI-assisted or AI-generated) with a **human review record** for each artifact, and a planned pull-request check that uses both.
 
 ## Contributing
 
